@@ -1,0 +1,76 @@
+/ {
+    aliases {
+		dmic = &dmic0;
+		led1 = &green_led;
+		led2 = &red_led;
+		led3 = &blue_led;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+		green_led: led_1 {
+			gpios = <&hsgpio0 12 GPIO_ACTIVE_LOW>;
+		};
+		red_led: led_2 {
+			gpios = <&hsgpio0 1 GPIO_ACTIVE_LOW>;
+		};
+		blue_led: led_3 {
+			gpios = <&hsgpio0 0 GPIO_ACTIVE_LOW>;
+		};
+	};
+};
+
+&pinctrl{
+	pinmux_dmic0: pinmux_dmic0 {
+		group0 {
+			pinmux = <IO_MUX_PDM_IO51
+				IO_MUX_PDM_IO53>;
+			slew-rate = "fast";
+		};
+	};
+};
+
+
+&pdmc0 {
+	status = "okay";
+	gainshift = <6>;
+	dc-cutoff = "155hz";
+	dc-gain = <8>;
+};
+
+&pdmc1{
+	status = "okay";
+	gainshift = <6>;
+	dc-cutoff = "155hz";
+	dc-gain = <8>;
+};
+
+&pdmc2{
+	status = "okay";
+	gainshift = <6>;
+	dc-cutoff = "155hz";
+	dc-gain = <8>;
+};
+
+&pdmc3{
+	status = "okay";
+	gainshift = <6>;
+	dc-cutoff = "155hz";
+	dc-gain = <8>;
+};
+
+
+&dma0 {
+	status = "okay";
+};
+
+dmic_test: &dmic0 {
+	status = "okay";
+	compatible = "nxp,dmic";
+	reg = <0x121000 0x1000>;
+	pinctrl-0 = <&pinmux_dmic0>;
+	pinctrl-names = "default";
+	use2fs;
+};
+
+

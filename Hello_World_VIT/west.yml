@@ -1,0 +1,24 @@
+# Copyright 2026 NXP
+# SPDX-License-Identifier: Apache-2.0
+
+manifest:
+  self:
+    west-commands: scripts/west-commands.yml
+
+  remotes:
+      # Upstream Zephyr Project
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.2.0
+      import:
+        # Clone modules with revisions from the Zephyr West manifest
+        name-allowlist:
+          - cmsis_6    # for ARM Cortex
+          - hal_nxp
+
+  self:
+    path: my_repo      # names the repo folder my_repo in the workspace

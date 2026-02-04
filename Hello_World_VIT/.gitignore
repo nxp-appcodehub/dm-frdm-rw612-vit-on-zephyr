@@ -1,0 +1,11 @@
+# MCUXpresso settings and build folders
+/Debug
+/debug
+/Release
+/release
+*.launch
+*.jlink
+/__repo__
+/.vscode
+mcux_include.json
+CMakePresets.json

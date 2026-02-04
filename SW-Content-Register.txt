@@ -1,0 +1,12 @@
+NXP Software Content Register
+
+Release name: frdm-rw612-vit-on-zephyr
+Release version: 1.0
+Outgoing License: BSD-3-Clause
+License File:     License.txt
+Description:      This demo shows how to integrate NXP VIT library with Zephyr RTOS in a basic hello world example which allows you to control the on board RGB LED and trigger serial terminal prints with voice commands. 
+Release location: https://github.com/nxp-appcodehub/dm-frdm-rw612-vit-on-zephyr
+Origin: NXP (BSD-3-Clause)
+        Zephyr Project (Apache-2.0) - https://github.com/zephyrproject-rtos/zephyr
+        VIT_Model (BSD-3-Clause) - https://vit.nxp.com
+        Voice Intelligent Technology library V4.1.0 (BSD-3-Clause) - https://github.com/nxp-mcuxpresso/VIT
